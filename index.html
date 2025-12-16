@@ -4,43 +4,38 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <style type="text/css">
-      :root { 
-        --color-clifford: #da373d;
-      }
-    </style>
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
 
-   <nav id="nav" class="block w-full max-w-screen-lg px-4  py-2 mx-auto bg-white bg-opacity-5 sticky top-3 shadow lg:px-8 lg:py-3 backdrop-blur-lg drop-shadow-lg  rounded">
+   <nav id="nav" class="block w-full max-w-screen-lg px-4 py-2 mx-auto bg-white  sticky top-3   rounded">
   <div class="container flex flex-wrap items-center justify-between mx-auto text-slate-800">
     <a href="#"
-      class="mr-4 block cursor-pointer py-1.5 text-base text-slate-800 font-semibold">
-      Material Tailwind
+      class="mr-4 block cursor-pointer py-1.5 text-base tex  text-slate-900 font-semibold">
+      Framcsaco
     </a>
     <div class="hidden lg:block">
       <ul class="flex flex-col gap-2 mt-2 mb-4 lg:mb-0 lg:mt-0 lg:flex-row lg:items-center lg:gap-6">
         <li class="flex items-center p-1 text-sm gap-x-2 text-slate-600">
-          <a href="#" class="flex items-center">Pages</a>
+          <a href="#" class="flex items-center tex">Pages</a>
         </li>
         <li class="flex items-center p-1 text-sm gap-x-2 text-slate-600">
-          <a href="#" class="flex items-center">Account</a>
+          <a href="#" class="flex items-center tex" >Account</a>
         </li>
         <li class="flex items-center p-1 text-sm gap-x-2 text-slate-600">
-          <a href="#" class="flex items-center">Blocks</a>
+          <a href="#" class="flex items-center tex">Blocks</a>
         </li>
         <li class="flex items-center p-1 text-sm gap-x-2 text-slate-600">
-          <a href="#" class="flex items-center">Docs</a>
+          <a href="#" class="flex items-center tex">Docs</a>
         </li>
          <li class="flex items-center p-1 text-sm gap-x-2 text-slate-600">
-          <a href="#" class="flex items-center">Account</a>
+          <a href="#" class="flex items-center tex">Account</a>
         </li>
         <li class="flex items-center p-1 text-sm gap-x-2 text-slate-600">
-          <a href="#" class="flex items-center">Blocks</a>
+          <a href="#" class="flex items-center tex">Blocks</a>
         </li>
         <li class="flex items-center p-1 text-sm gap-x-2 text-slate-600">
-          <a href="#" class="flex items-center">Docs</a>
+          <a href="#" class="flex items-center tex">Docs</a>
         </li>
       </ul>
     </div>
@@ -202,66 +197,37 @@
     </div>
   </div>
 
-  <script>
-    (function () {
-      const carousel = document.getElementById('carousel');
-      const track = carousel.querySelector('.carousel-track');
-      const slides = Array.from(carousel.querySelectorAll('.slide'));
-      const nextBtn = document.getElementById('next');
-      const prevBtn = document.getElementById('prev');
-      const indicators = Array.from(carousel.querySelectorAll('.indicator'));
-      let index = 0;
-      let interval = null;
-      const delay = 4000;
-
-      function update() {
-        track.style.transform = `translateX(-${index * 100}%)`;
-        slides.forEach((s, i) => s.classList.toggle('is-active', i === index));
-        indicators.forEach((d, i) => d.classList.toggle('bg-white/80', i === index));
-      }
-
-      function next() { index = (index + 1) % slides.length; update(); }
-      function prev() { index = (index - 1 + slides.length) % slides.length; update(); }
-      function goTo(i) { index = i % slides.length; update(); }
-
-      nextBtn.addEventListener('click', () => { next(); restart(); });
-      prevBtn.addEventListener('click', () => { prev(); restart(); });
-      indicators.forEach((dot, i) => dot.addEventListener('click', () => { goTo(i); restart(); }));
-
-      function start() { interval = setInterval(next, delay); }
-      function stop() { clearInterval(interval); interval = null; }
-      function restart() { stop(); start(); }
-
-      // pause on hover/focus
-      carousel.addEventListener('mouseenter', stop);
-      carousel.addEventListener('mouseleave', start);
-      carousel.addEventListener('focusin', stop);
-      carousel.addEventListener('focusout', start);
-
-      // keyboard
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight') { next(); restart(); }
-        if (e.key === 'ArrowLeft') { prev(); restart(); }
-      });
-
-      // touch swipe
-      let startX = 0;
-      carousel.addEventListener('touchstart', e => startX = e.touches[0].clientX, {passive:true});
-      carousel.addEventListener('touchend', e => {
-        const dx = (e.changedTouches[0].clientX - startX);
-        if (dx > 40) prev();
-        if (dx < -40) next();
-        restart();
-      }, {passive:true});
-
-      // initialize
-      update();
-      start();
-      // ensure layout stays correct on resize
-      window.addEventListener('resize', update);
-    })();
-  </script>
 </section>
+
+
+
+
+
+
+
+<div class="theme-toggle" aria-hidden="false">
+  <button id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark / light mode" class="is-light">
+    <!-- Sun (light) -->
+    <svg class="theme-icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3.25"></circle>
+      <path d="M12 2v1.5M12 20.5V22M4.2 4.2l1.06 1.06M18.74 18.74l1.06 1.06M2 12h1.5M20.5 12H22M4.2 19.8l1.06-1.06M18.74 5.26l1.06-1.06"></path>
+    </svg>
+
+    <!-- Moon (dark) -->
+    <svg class="theme-icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+    </svg>
+  </button>
+</div>
+
+
+
+
+
+
+
+
+
 
 
 

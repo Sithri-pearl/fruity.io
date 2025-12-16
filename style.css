@@ -1,10 +1,99 @@
 
-
+.tex{
+    
+    color: lawngreen;
+}
 #nav{
     background: white;
-   opacity: 0.6;
+   opacity: 1;
    border-radius: 25px;
 }
-body{
-    background-color: black;
-}
+
+/* body{
+    background: black;
+} */
+
+
+:root{
+    --bg: #ffffff;
+    --surface: #000000;
+    --text: #eeff00;
+    --muted: #64748b;
+    --accent: #2563eb;
+    --shadow: 0 6px 20px rgba(2,6,23,0.06);
+    transition: background .25s ease, color .25s ease;
+  }
+  html.dark {
+    --bg: #000000;
+    --surface: #ffffff;
+    --text: #e6eef6;
+    --muted: #ffffff;
+    --accent: #60a5fa;
+    --shadow: 0 6px 20px rgba(2,6,23,0.7);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  /* surface elements */
+  nav#nav,
+  .carousel-track .slide .absolute,
+  .carousel-track .slide .p-4 {
+    background: linear-gradient(0deg, rgba(0,0,0,0.00), rgba(0,0,0,0.00));
+  }
+  nav#nav {
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    transition: background .25s ease, box-shadow .25s ease;
+  }
+
+  /* carousel controls */
+  button#prev, button#next {
+    background: rgba(255,255,255,0.85);
+  }
+  html.dark button#prev, html.dark button#next {
+    background: rgba(255,255,255,0.06);
+    color: var(--text);
+  }
+
+  /* indicators */
+  .indicator { background: rgba(255,255,255,0.6); }
+  html.dark .indicator { background: rgba(255,255,255,0.28); }
+
+  /* theme toggle button */
+  .theme-toggle {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 60;
+  }
+  .theme-toggle button {
+    --size: 44px;
+    height: var(--size);
+    width: var(--size);
+    border-radius: 0.65rem;
+    border: none;
+    display: inline-grid;
+    place-items: center;
+    background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));
+    box-shadow: 0 6px 18px rgba(2,6,23,0.12);
+    cursor: pointer;
+    transition: transform .12s ease, background .18s ease, box-shadow .18s ease;
+  }
+  .theme-toggle button:active { transform: translateY(1px); }
+  .theme-toggle button:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  html.dark .theme-toggle button {
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+    box-shadow: 0 6px 18px rgba(2,6,23,0.5);
+  }
+
+  /* show correct icon */
+  .theme-icon { display: block; width: 20px; height: 20px; color: var(--text); }
+  .theme-icon.sun { display: none; } /* show moon by default; we'll flip with js */
+  .is-light .theme-icon.sun { display: block; }
+  .is-light .theme-icon.moon { display: none; }
+  .is-dark .theme-icon.moon { display: block; }
+  .is-dark .theme-icon.sun { display: none; }
